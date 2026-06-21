@@ -1,0 +1,104 @@
+# =============================================================================
+# JARVIS — .gitignore
+# =============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+*.whl
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual Environments ---
+.venv/
+.venv312/
+venv/
+venv312/
+myvenv/
+env/
+.env/
+.conda/
+conda/
+
+# --- Jupyter Notebook ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+.jupyter/
+
+# --- IDE & Editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.bak
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- LaTeX auxiliary ---
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+
+# --- Office temp files ---
+~$*.pptx
+~$*.docx
+~$*.xlsx
+*.tmp
+
+# --- CoppeliaSim ---
+*.ttt.bak
+*_backup.ttt
+
+# --- TensorFlow / Keras ---
+events.out.tfevents.*
+
+# --- PyTorch ---
+*.pth
+# Keep small best_model checkpoints:
+# !**/best_model.pt
+
+# --- Training Artifacts (large, regeneratable) ---
+results/rl_grasp_tuning/
+maniskill_bc/runs/
+maniskill_bc/checkpoints/
+
+# --- Machine Learning Data ---
+# Uncomment to exclude training images:
+# machine_learning/img/
+
+# --- Bytecode & Caches ---
+*.pyc
+*.pyd
+
+# --- Temporary / Extraction ---
+_extracted/
+tmp/
+*.zip
+*.tar.gz
+*.rar
+!requirements.txt
+
+# --- Environment & Secrets ---
+.env
+.env.*
+*.secret
+credentials*
+secrets*

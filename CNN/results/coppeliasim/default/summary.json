@@ -1,0 +1,12 @@
+{
+  "preset": "default",
+  "episodes": 1,
+  "success_rate": 1.0,
+  "lift_success_rate": 1.0,
+  "placement_success_rate": 1.0,
+  "mean_prediction_error_cm": 0.5877,
+  "mean_end_effector_to_cup_cm": 3.1435,
+  "failure_breakdown": {
+    "success": 1
+  }
+}

@@ -1,0 +1,11 @@
+gymnasium==0.29.1
+pybullet; platform_system != "Windows"
+pybullet-arm64; platform_system == "Windows"
+opencv-python
+loguru
+stable-baselines3
+scipy
+numpy==1.25.0
+tensorboard
+edge-tts
+pygame

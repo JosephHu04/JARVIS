@@ -1,0 +1,56 @@
+# =============================================================================
+# JARVIS — Unified Requirements
+# =============================================================================
+# Install everything:
+#   pip install -r requirements.txt
+#
+# For individual modules, use the specific files in CNN/:
+#   requirements_stable.txt    — UR5 Demo (recommended)
+#   requirements_maniskill.txt — ManiSkill BC Research
+#   requirements_rl.txt        — PPO Grasp Tuning
+# =============================================================================
+
+# --- Core Scientific Computing ---
+numpy>=1.23.0,<2.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+pandas>=1.5.0
+scikit-learn>=1.2.0
+
+# --- Computer Vision ---
+opencv-python>=4.5.0
+pillow>=9.4.0
+
+# --- Deep Learning ---
+# For UR5 Demo (CNN/VGG16):
+tensorflow>=2.10.0,<2.13.0
+keras>=2.10.0,<2.13.0
+
+# For ManiSkill BC:
+torch>=2.2.0
+torchvision>=0.17.0
+
+# --- Reinforcement Learning ---
+gymnasium>=0.29.0
+stable-baselines3>=2.3.0
+
+# --- Robotics & Simulation ---
+# CoppeliaSim ZMQ Remote API:
+pyzmq>=25.0.0
+cbor>=1.0.0
+coppeliasim-zmqremoteapi-client>=2.0.0
+
+# ManiSkill (install separately if needed):
+# mani_skill>=3.0.0
+
+# --- Data & Utilities ---
+h5py>=3.9.0
+tqdm>=4.64.0
+sympy>=1.11.0
+ipykernel>=6.19.0
+notebook>=6.5.0
+nbconvert>=7.16.0
+
+# --- Optional: FR5 TTS ---
+# edge-tts>=6.0.0
+# pygame>=2.5.0

@@ -1,0 +1,13 @@
+{
+  "preset": "fast_eval",
+  "episodes": 5,
+  "success_rate": 0.0,
+  "lift_success_rate": 0.0,
+  "placement_success_rate": 0.0,
+  "mean_prediction_error_cm": 1.2717,
+  "mean_end_effector_to_cup_cm": 7.238,
+  "failure_breakdown": {
+    "lift_slip": 4,
+    "gripper_close_failure": 1
+  }
+}

@@ -1,0 +1,5 @@
+train/learning_rate,train/explained_variance,train/approx_kl,distance_reward/env_1,success_rate/env_1,reward/env_1,pose_reward/env_1,train/clip_range,train/value_loss,train/loss,train/entropy_loss,train/clip_fraction,train/policy_gradient_loss,train/n_updates,train/std,distance_reward/env_2,reward/env_2,pose_reward/env_2,success_rate/env_2,reward/env_3,pose_reward/env_3,success_rate/env_3,distance_reward/env_3,pose_reward/env_0,distance_reward/env_0,reward/env_0,success_rate/env_0
+0.0003,0.0583806037902832,0.018450687,0.8649238348007202,0.0,-58.731103246719556,23.74655895741265,0.2,1.7254691194742917,0.8594338297843933,-9.87300243973732,0.27237548828125,-0.03278600982157513,20,0.9894994497299194,,,,,,,,,,,,
+,,,,,,,,,,,,,,,-0.8061075210571289,-68.84536212140208,23.791880500823485,0.0,,,,,,,,
+,,,,,,,,,,,,,,,,,,,-60.1044258669241,23.88176246836417,0.0,0.6808332204818726,,,,
+,,,,,,,,,,,,,,,,,,,,,,,23.946287875566608,3.740211606025696,-25.881003110445096,0.0
