@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+myvenv/
+__pycache__/
+.idea/
+
+# Large training data (use Git LFS instead)
+machine_learning/img/
+
+# Training results logs
+results/rl_grasp_tuning/
+maniskill_bc/checkpoints/
+maniskill_bc/runs/
+maniskill_bc/data/
+
+# LaTeX auxiliary
+*.aux
+*.log
+*.out
+*.toc
+
+# IDE
+.vscode/
+
+# Temporary
+_extracted/

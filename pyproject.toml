@@ -1,0 +1,121 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-grasping"
+version = "1.0.0"
+description = "Robust Robotic Grasping via Multi-Modal Behavior Cloning & Reinforcement Learning"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "JARVIS Team"},
+]
+keywords = [
+    "robotics",
+    "reinforcement-learning",
+    "behavior-cloning",
+    "imitation-learning",
+    "grasping",
+    "transparent-objects",
+    "multi-modal",
+    "depth-camera",
+    "mani-skill",
+    "pybullet",
+    "coppeliasim",
+    "ppo",
+    "cnn",
+    "vgg16",
+    "computer-vision",
+    "robot-arm",
+    "ur5",
+    "fr5",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Artificial Life",
+]
+
+[project.optional-dependencies]
+# UR5 Demo (CoppeliaSim)
+ur5 = [
+    "numpy>=1.23.0,<2.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "opencv-python>=4.5.0",
+    "tensorflow>=2.10.0,<2.13.0",
+    "keras>=2.10.0,<2.13.0",
+    "pyzmq>=25.0.0",
+    "cbor>=1.0.0",
+    "coppeliasim-zmqremoteapi-client>=2.0.0",
+    "notebook>=6.5.0",
+]
+# ManiSkill Behavior Cloning
+bc = [
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "mani-skill>=3.0.0",
+    "h5py>=3.9.0",
+    "numpy>=1.23.0",
+    "opencv-python>=4.8.0",
+    "tqdm>=4.66.0",
+    "gymnasium>=0.29.0",
+]
+# FR5 Reinforcement Learning
+rl = [
+    "gymnasium>=0.29.0",
+    "stable-baselines3>=2.3.0",
+    "numpy>=1.23.0",
+    "opencv-python>=4.5.0",
+    "tqdm>=4.64.0",
+    "scipy>=1.10.0",
+    "loguru>=0.7.0",
+]
+# Everything
+all = [
+    "numpy>=1.23.0,<2.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "pandas>=1.5.0",
+    "scikit-learn>=1.2.0",
+    "opencv-python>=4.5.0",
+    "pillow>=9.4.0",
+    "tensorflow>=2.10.0,<2.13.0",
+    "keras>=2.10.0,<2.13.0",
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "gymnasium>=0.29.0",
+    "stable-baselines3>=2.3.0",
+    "pyzmq>=25.0.0",
+    "cbor>=1.0.0",
+    "coppeliasim-zmqremoteapi-client>=2.0.0",
+    "h5py>=3.9.0",
+    "tqdm>=4.64.0",
+    "sympy>=1.11.0",
+    "ipykernel>=6.19.0",
+    "notebook>=6.5.0",
+]
+# Development
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[tool.setuptools]
+packages = ["maniskill_bc"]
+
+[project.urls]
+Homepage = "https://github.com/JARVIS-TEAM/JARVIS"
+Repository = "https://github.com/JARVIS-TEAM/JARVIS.git"
+"Issue Tracker" = "https://github.com/JARVIS-TEAM/JARVIS/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
