@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <img src="FR5_Reinforcement-learning-master/artifacts/pick_place_trained_ep8.gif" width="32%" alt="FR5 Pick-Place">
-  <img src="FR5_Reinforcement-learning-master/artifacts/fr5_pick_place.gif" width="32%" alt="FR5 Grasping">
-  <img src="FR5_Reinforcement-learning-master/artifacts/true_pick_success_demo.gif" width="32%" alt="FR5 Pick Success">
+  <img src="docs/assets/pick_place_trained_ep8.gif" width="32%" alt="FR5 Pick-Place">
+  <img src="docs/assets/fr5_pick_place.gif" width="32%" alt="FR5 Grasping">
+  <img src="docs/assets/true_pick_success_demo.gif" width="32%" alt="FR5 Pick Success">
 </p>
 
 ---
@@ -44,7 +44,7 @@ Transparent and reflective objects — glass cups, plastic bottles, acrylic shee
 |----------|--------|----------|----------------|
 | **Perception-Driven** | CNN + Kinematics | CoppeliaSim + UR5 | VGG16 transfer learning for cup localization + quintic polynomial trajectory planning |
 | **Multi-Modal BC** | Behavior Cloning + Depth Degradation + Edge Prior | ManiSkill + PyTorch | 5-channel input (RGB + degraded depth + Canny edge) compensates for depth sensor failure |
-| **RL Grasping** | PPO + Curriculum Learning | PyBullet + FR5 | RL policy trained from scratch for glass cup pick-and-place |
+| **RL Grasping** | PPO + Curriculum Learning | PyBullet + FR5 | 基于上游 FR5 RL 环境（Mulan PSL v2）训练的抓取策略，本仓库不包含其代码 |
 
 ### Key Results at a Glance
 
@@ -94,13 +94,10 @@ JARVIS/
 │   ├── run_ablation.py               #   Automated ablation study
 │   └── COLAB_WORKFLOW.md             #   Google Colab guide
 │
-├── FR5_Reinforcement-learning-master/ # FR5 RL Grasping
-│   ├── FR_Gym/                       #   Gymnasium environments
-│   ├── fr5_description/              #   URDF model & meshes
-│   ├── Fr5_train.py / Fr5_test.py    #   Quick train/test entry
-│   ├── models/ / logs/               #   Trained models & TensorBoard logs
-│   ├── scripts/ / utils/             #   Utility scripts
-│   └── artifacts/                    #   Demo GIFs & result figures
+├── docs/assets/                      #   演示 GIF（README 顶部三张）
+│
+├── third_party/
+│   └── README.md                     #   第三方依赖说明（FR5 RL 未随仓库分发）
 │
 └── behavior_cloning/                 # BC Quickstart
     └── 1_quickstart_(5)(1).ipynb     #   ManiSkill BC tutorial notebook
@@ -153,12 +150,17 @@ python -m maniskill_bc.train_bc --data-path maniskill_bc/data/converted_demos.h5
 python -m maniskill_bc.run_ablation --data-path maniskill_bc/data/converted_demos.h5
 ```
 
-#### FR5 RL Grasping
+#### FR5 RL Grasping（外部依赖）
+
+FR5 的强化学习环境**不随本仓库分发**，需要自己准备：
+
+1. 取得 FR5 RL 环境（上游仓库现已无法访问，可向原作者索取或使用你自己的副本）
+2. 放到 `third_party/fr5-reinforcement-learning/`
+3. 安装依赖后运行：
 
 ```powershell
-cd FR5_Reinforcement-learning-master
-pip install -r requirements.txt
-python Fr5_train.py --task pick_place --num_envs 4
+pip install -r third_party/fr5-reinforcement-learning/requirements.txt
+python third_party/fr5-reinforcement-learning/Fr5_train.py --task pick_place --num_envs 4
 ```
 
 ### Core Idea: Multi-Modal Behavior Cloning
@@ -204,6 +206,7 @@ RGB ──► [Canny Edge Detector] ──────────────�
 ### Known Limitations
 
 - The full UR5 demo requires CoppeliaSim (proprietary); the BC and RL modules use only open-source simulators (ManiSkill, PyBullet)
+- FR5 强化学习分支依赖外部环境，本仓库不含其代码（原因见 Acknowledgments）
 - The 153MB Keras model uses Git LFS — make sure `git lfs` is installed before cloning
 - Tested primarily on Windows; Linux/macOS may need path adjustments in launch scripts
 
@@ -211,7 +214,7 @@ RGB ──► [Canny Edge Detector] ──────────────�
 
 - UR5 grasping demo based on [Allan Almeida's open-source project](https://github.com/allan-almeida/ur5-pick-and-place)
 - ManiSkill BC scaffold adapted from [ManiSkill official baseline](https://github.com/haosulab/ManiSkill)
-- FR5 RL based on [Prince Wang's FR5 RL project](https://github.com/PrinceWang3416/FR5_Reinforcement-learning)
+- FR5 RL based on Prince Wang's FR5 Reinforcement-learning project (Mulan PSL v2). 该项目原仓库现已不可访问，本仓库不再分发其代码，仅保留对环境的依赖说明。
 
 ### Citation
 
@@ -328,12 +331,13 @@ python -m maniskill_bc.train_bc --data-path DATA.h5 --observation-mode multimoda
 python -m maniskill_bc.run_ablation --data-path DATA.h5
 ```
 
-#### FR5 强化学习
+#### FR5 强化学习（外部依赖）
+
+该分支的仿真环境不在本仓库内，需自行放到 `third_party/fr5-reinforcement-learning/` 后运行：
 
 ```powershell
-cd FR5_Reinforcement-learning-master
-pip install -r requirements.txt
-python Fr5_train.py --task pick_place --num_envs 4
+pip install -r third_party/fr5-reinforcement-learning/requirements.txt
+python third_party/fr5-reinforcement-learning/Fr5_train.py --task pick_place --num_envs 4
 ```
 
 ### 适用人群
