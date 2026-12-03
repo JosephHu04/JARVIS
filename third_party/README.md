@@ -1,16 +1,24 @@
 # third_party
 
-本目录存放**第三方代码**，不是本项目原创。改动前请先看上游许可。
+本目录**不存放第三方代码**，只保留依赖说明。
 
-## fr5-reinforcement-learning
+## fr5-reinforcement-learning（未随仓库分发）
 
-- **来源**：https://github.com/PrinceWang3416/FR5_Reinforcement-learning
-- **许可**：木兰宽松许可证第 2 版（Mulan PSL v2），见 `fr5-reinforcement-learning/LICENSE`
-- **引入方式**：直接复制快照（原目录名带 `-master` 后缀，说明是下载 zip 解压而来）
-- **用途**：JARVIS 中 FR5 机械臂的强化学习抓取分支（PPO + PyBullet），README 顶部的三张演示 GIF 也来自这里
+- **上游**：Prince Wang 的 FR5 Reinforcement-learning 项目
+- **许可**：木兰宽松许可证第 2 版（Mulan PSL v2）
+- **用途**：README 中「RL Grasping / FR5 强化学习」分支所需的仿真环境（PPO + PyBullet + FR5 机械臂描述）
+- **状态**：该上游项目的 GitHub 仓库现已无法访问；本仓库也**不再分发**其代码副本
 
-### 注意
+### 为什么移除
 
-1. 这份快照**不会**跟随上游更新。如需上游最新代码，请重新拉取或改为 git submodule。
-2. 修改本目录下的文件时，注意与上游的差异在升级时会被覆盖。
-3. 如后续要长期维护，建议改成 submodule 或直接在 `requirements.txt` 里引用上游包。
+这份副本原本是 111MB 的整包快照（大头是 `fr5_description/meshes/` 里的 URDF 网格模型），既不跟随上游更新，也让仓库体积失控。按 Mulan PSL v2 的要求，**保留署名与许可证说明即可**，并不要求再分发代码本身。
+
+### 如何恢复
+
+如果你手上有上游副本：
+
+```bash
+git clone <你的副本地址> third_party/fr5-reinforcement-learning
+```
+
+放入后请**保留其原有 LICENSE 文件**（Mulan PSL v2），并在 README 的 Acknowledgments 中维持署名。
